@@ -1,0 +1,22 @@
+BET ANALYZER — pacote PWA para Chrome no iPhone
+
+O pacote inclui manifesto PWA, ícones, suporte à tela inicial do iOS e cache offline. As funcionalidades originais foram preservadas.
+
+IMPORTANTE: para instalar, publique estes arquivos em um endereço HTTPS público. Um ZIP não pode ser instalado diretamente como aplicativo pelo Chrome.
+
+PUBLICAR COM GITHUB PAGES
+1. Crie um repositório no GitHub chamado bet-analyzer.
+2. Extraia este ZIP e envie TODOS os arquivos e pastas para a raiz do repositório.
+3. Abra Settings > Pages.
+4. Em Build and deployment, selecione Deploy from a branch, branch main e pasta /(root), e salve.
+5. Aguarde a URL HTTPS e abra-a no Chrome do iPhone.
+
+ADICIONAR À TELA INICIAL
+1. No Chrome, abra o endereço publicado e toque em Compartilhar.
+2. Se disponível, escolha Adicionar à Tela de Início e confirme.
+3. Se essa opção não aparecer no Chrome, abra a URL no Safari e use Compartilhar > Adicionar à Tela de Início.
+
+LIMITAÇÕES
+- O app não se conecta automaticamente a sites de apostas, não lê outras abas e não faz apostas.
+- Os dados são armazenados localmente por origem/navegador; o histórico da versão anterior não é transferido automaticamente para a hospedagem.
+- Estatísticas históricas não preveem resultados aleatórios.

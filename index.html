@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bet Analyzer">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Analisador estatístico de resultados de jogos de cassino.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>BET ANALYZER</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#2a3a52;--txt:#eef4ff;--muted:#9aabc2;--green:#54d6a0;--yellow:#ffd166;--red:#ff7885;--blue:#83b7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#080e18 65%);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:13px;letter-spacing:.16em;color:var(--green);font-weight:800}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}
+h1{font-size:28px;margin:9px 0 4px}p{color:var(--muted);line-height:1.5;margin:6px 0 16px}.card{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 10px 30px #0002}
+h2{font-size:16px;margin:0 0 13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}input,select,button{font:inherit;border-radius:11px;border:1px solid var(--line);padding:12px;background:#0d1726;color:var(--txt);min-width:0;width:100%}
+button{background:#214c48;border-color:#347f6b;font-weight:700;cursor:pointer}button.secondary{background:#1a2940;border-color:var(--line)}button.danger{background:#45232c;border-color:#74404a}
+.small{font-size:12px;color:var(--muted)}.metricgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--panel2);border-radius:13px;padding:13px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:23px;margin-top:5px;overflow-wrap:anywhere}
+.status{border-radius:12px;padding:12px;background:#1a2940;line-height:1.45}.status.good{border:1px solid #347f6b}.status.warn{border:1px solid #78613a}.status.bad{border:1px solid #74404a}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pill{font-size:12px;padding:6px 9px;border-radius:20px;background:#1b2b42;color:#d8e6fa}
+textarea{width:100%;min-height:84px;resize:vertical;border-radius:11px;border:1px solid var(--line);padding:12px;background:#0d1726;color:var(--txt);font:14px inherit}
+.actions{display:flex;gap:8px;margin-top:9px}.actions button{flex:1}.bar{height:9px;background:#26364c;border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--blue);width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+footer{font-size:12px;color:var(--muted);line-height:1.55;padding:8px 2px}
+@media(min-width:600px){.metricgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">BET ANALYZER</div><div class="tag">MOBILE · VERSÃO 1</div></div>
+  <h1>Análise estatística ao vivo</h1>
+  <p>Registre multiplicadores, acompanhe frequências e teste se os dados mostram alguma dependência. Isto não prevê resultados aleatórios.</p>
+
+  <section class="card">
+    <h2>Configuração da análise</h2>
+    <div class="row">
+      <div><label for="game">Jogo</label><select id="game"><option>Aviator</option><option>JetX</option><option>Outro / dados próprios</option></select></div>
+      <div><label for="threshold">Alvo de multiplicador</label><select id="threshold"><option value="1.5">1,50x ou mais</option><option value="2" selected>2,00x ou mais</option><option value="3">3,00x ou mais</option><option value="5">5,00x ou mais</option><option value="10">10,00x ou mais</option></select></div>
+    </div>
+    <p class="small">A estimativa refere-se à frequência observada de rodadas que atingiram o alvo informado, não a uma previsão garantida da próxima rodada.</p>
+  </section>
+
+  <section class="card">
+    <h2>Adicionar resultados</h2>
+    <label for="entry">Digite multiplicadores separados por espaço, ponto e vírgula ou quebra de linha</label>
+    <textarea id="entry" placeholder="Ex.: 1,24; 2,10; 1,05; 4,30; 1,80"></textarea>
+    <div class="actions"><button id="add">Adicionar resultados</button><button class="secondary" id="sample">Carregar exemplo</button></div>
+    <p class="small">Use ponto ou vírgula decimal. O exemplo é fictício e será marcado como demonstração.</p>
+    <div class="actions"><button class="secondary" id="export">Exportar CSV</button><button class="danger" id="clear">Apagar histórico</button></div>
+    <p class="small" id="count">0 resultados registrados neste navegador.</p>
+  </section>
+
+  <section class="card">
+    <h2>Resumo estatístico</h2>
+    <div class="metricgrid">
+      <div class="metric"><span>Rodadas registradas</span><strong id="n">0</strong></div>
+      <div class="metric"><span>Frequência do alvo</span><strong id="rate">—</strong></div>
+      <div class="metric"><span>Intervalo de confiança 95%</span><strong id="ci">—</strong></div>
+      <div class="metric"><span>Multiplicador mediano</span><strong id="median">—</strong></div>
+    </div>
+    <div style="margin-top:15px"><div class="row"><span class="small">Frequência observada do alvo</span><strong id="freqLabel">—</strong></div><div class="bar"><i id="freqBar"></i></div></div>
+    <div id="assessment" class="status warn">Adicione resultados para iniciar a análise.</div>
+  </section>
+
+  <section class="card">
+    <h2>Teste de comportamento</h2>
+    <p class="small">Compara a taxa do alvo nas últimas 30 rodadas com a taxa anterior. Diferenças podem ocorrer por acaso e não garantem continuidade.</p>
+    <table><tbody>
+      <tr><th>Últimas 30</th><td id="recent">—</td></tr>
+      <tr><th>Rodadas anteriores</th><td id="older">—</td></tr>
+      <tr><th>Diferença observada</th><td id="delta">—</td></tr>
+      <tr><th>Sequência atual abaixo do alvo</th><td id="streak">—</td></tr>
+    </tbody></table>
+    <div id="dependence" class="status warn" style="margin-top:12px">Dados insuficientes para testar estabilidade.</div>
+  </section>
+
+  <section class="card">
+    <h2>Retorno matemático (opcional)</h2>
+    <div class="row">
+      <div><label for="odds">Multiplicador de pagamento (ex.: 2,00)</label><input id="odds" inputmode="decimal" value="2.00"></div>
+      <div><label for="stake">Valor da aposta (R$)</label><input id="stake" inputmode="decimal" value="1.00"></div>
+    </div>
+    <div class="metricgrid" style="margin-top:10px">
+      <div class="metric"><span>Probabilidade de equilíbrio</span><strong id="breakEven">—</strong></div>
+      <div class="metric"><span>EV estimado por aposta</span><strong id="ev">—</strong></div>
+    </div>
+    <p class="small">EV usa a frequência histórica como estimativa provisória. Não é garantia nem recomendação de aposta. A taxa real pode diferir e o cassino pode ter vantagem matemática.</p>
+  </section>
+
+  <footer>
+    <b>Limites importantes:</b> se as rodadas forem independentes, resultados anteriores não alteram a chance da próxima rodada. O intervalo de confiança descreve incerteza sobre a taxa histórica sob hipóteses estatísticas; não é uma faixa de previsão da próxima rodada. O app não acessa a bet, não lê outras abas e não faz apostas. Os dados ficam armazenados localmente neste navegador.
+  </footer>
+</main>
+<script>
+const KEY='bet-analyzer-results-v1';
+let results=[]; let demo=false;
+const $=id=>document.getElementById(id);
+function load(){try{results=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(results))results=[];}catch{results=[];}render();}
+function save(){localStorage.setItem(KEY,JSON.stringify(results));}
+function parseNums(s){return s.split(/[\s;]+/).flatMap(x=>x.split(',').length>1 && !/^\d+,\d+$/.test(x) ? x.split(',') : [x]).map(x=>Number(x.trim().replace(',','.'))).filter(x=>Number.isFinite(x)&&x>=1);}
+function pct(x){return (100*x).toFixed(1).replace('.',',')+'%';}
+function fmt(x){return x.toFixed(2).replace('.',',')+'x';}
+function wilson(k,n){if(!n)return null;const z=1.96,p=k/n,z2=z*z,den=1+z2/n,mid=(p+z2/(2*n))/den,half=z*Math.sqrt((p*(1-p)+z2/(4*n))/n)/den;return [Math.max(0,mid-half),Math.min(1,mid+half)];}
+function median(a){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+function render(){
+ const t=Number($('threshold').value),n=results.length,k=results.filter(x=>x>=t).length,p=n?k/n:0,ci=wilson(k,n);
+ $('n').textContent=n;$('count').textContent=n+' resultados registrados neste navegador.';$('rate').textContent=n?pct(p):'—';$('ci').textContent=ci?pct(ci[0])+'–'+pct(ci[1]):'—';$('median').textContent=n?fmt(median(results)):'—';
+ $('freqLabel').textContent=n?pct(p):'—';$('freqBar').style.width=(p*100)+'%';
+ const a=$('assessment');
+ if(n<30){a.className='status warn';a.textContent='Amostra pequena. Registre mais rodadas; qualquer estimativa atual é muito incerta.';}
+ else if(ci[1]-ci[0]>.20){a.className='status warn';a.textContent='A incerteza estatística ainda é ampla. Não há base suficiente para uma conclusão confiável sobre a taxa real.';}
+ else{a.className='status good';a.textContent='Estimativa histórica calculada. Isso não demonstra vantagem preditiva nem altera a chance da próxima rodada se ela for independente.';}
+ const recent=results.slice(-30),older=results.slice(0,-30),rp=recent.length?recent.filter(x=>x>=t).length/recent.length:null,op=older.length?older.filter(x=>x>=t).length/older.length:null;
+ $('recent').textContent=rp===null?'—':pct(rp)+' ('+recent.length+')';$('older').textContent=op===null?'—':pct(op)+' ('+older.length+')';$('delta').textContent=rp===null||op===null?'—':((rp-op)>=0?'+':'')+pct(rp-op);
+ let streak=0;for(let i=results.length-1;i>=0&&results[i]<t;i--)streak++;$('streak').textContent=n?streak+' abaixo de '+fmt(t):'—';
+ const dep=$('dependence');
+ if(older.length<30||recent.length<30){dep.className='status warn';dep.textContent='São necessárias pelo menos 60 rodadas para comparar dois blocos de 30. Mesmo assim, diferenças não provam dependência.';}
+ else if(Math.abs(rp-op)<.10){dep.className='status good';dep.textContent='A diferença entre os blocos é inferior a 10 pontos percentuais. Isso não prova estabilidade nem independência.';}
+ else{dep.className='status warn';dep.textContent='Há uma diferença descritiva entre os blocos. É necessário testar em mais dados futuros; não interprete isso como sinal de próxima rodada.';}
+ const odds=Number($('odds').value.replace(',','.')),stake=Number($('stake').value.replace(',','.'));
+ $('breakEven').textContent=odds>1?pct(1/odds):'—';
+ if(n&&odds>1&&stake>=0){const ev=stake*(p*odds-1);$('ev').textContent=(ev>=0?'+':'')+'R$ '+ev.toFixed(2).replace('.',',');$('ev').style.color=ev>=0?'var(--green)':'var(--red)';}else{$('ev').textContent='—';}
+}
+$('add').onclick=()=>{const nums=parseNums($('entry').value);if(!nums.length){alert('Digite ao menos um multiplicador válido (maior ou igual a 1).');return;}results.push(...nums);demo=false;save();$('entry').value='';render();};
+$('sample').onclick=()=>{const nums=[1.24,2.10,1.05,4.30,1.80,1.12,1.67,3.45,1.02,1.31,2.75,1.09,5.20,1.44,1.88,1.15,2.22,1.03,1.56,7.10,1.27,1.92,3.01,1.08,1.39,2.48,1.17,1.61,1.04,4.80,1.22,2.04,1.11,1.73,6.30,1.06,1.48,2.91,1.19,1.83,1.01,3.70,1.29,2.16,1.14,1.55,8.40,1.07,1.36,2.63,1.21,1.95,1.02,4.10,1.32,2.35,1.10,1.69,5.60,1.18];results=nums;demo=true;save();render();};
+$('clear').onclick=()=>{if(confirm('Apagar todos os resultados salvos neste navegador?')){results=[];save();render();}};
+$('export').onclick=()=>{const csv='rodada,multiplicador\\n'+results.map((v,i)=>(i+1)+','+v).join('\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bet-analyzer-resultados.csv';a.click();URL.revokeObjectURL(a.href);};
+['threshold','odds','stake','game'].forEach(id=>$(id).addEventListener('change',render));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+load();
+</script>
+</body></html>
