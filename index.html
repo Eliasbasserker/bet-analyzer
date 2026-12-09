@@ -6,21 +6,22 @@
 <meta name="theme-color" content="#101827">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>BET ANALYZER 2.1</title>
+<title>BET ANALYZER 3.0</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#2a3a52;--txt:#eef4ff;--muted:#aebed2;--teal:#54d6a0;--blue:#83b7ff;--warn:#ffd166}*{box-sizing:border-box}
 body{margin:0;background:linear-gradient(145deg,#142239,#080e18 55%);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 main{max-width:900px;margin:auto;padding:22px 15px 48px}.top,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top{justify-content:space-between}.brand{letter-spacing:.17em;color:var(--teal);font-size:13px;font-weight:800}.tag{border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:var(--muted);font-size:12px}h1{font-size:clamp(26px,5vw,36px);margin:12px 0 5px}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:15px 0 7px}p{color:var(--muted);line-height:1.55;margin:6px 0 12px}.card{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:13px 0}.small,small{font-size:12px;color:var(--muted);line-height:1.5}.row>*{flex:1;min-width:0}.row .tag{flex:none}label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}input,select,textarea,button{width:100%;min-width:0;font:inherit;color:var(--txt);background:#0d1726;border:1px solid var(--line);padding:12px;border-radius:11px}textarea{min-height:100px;resize:vertical}button{background:#214c48;border-color:#347f6b;font-weight:700;cursor:pointer}button.secondary{background:var(--panel2);border-color:var(--line)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:12px;background:var(--panel2);border-radius:12px;min-width:0}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:23px;margin-top:5px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.notice{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:11px;line-height:1.5;background:#122033}.notice.warn{border-color:#78613a;color:#ffe1a0}.bar{height:9px;flex:1;background:#283953;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:10px}.dist{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:12px}.dist span:first-child{width:83px;flex:none}.dist strong{width:55px;text-align:right;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}th{color:var(--muted);font-weight:500;width:65%}details summary{cursor:pointer;font-weight:600;color:var(--blue);padding:6px 0}code{overflow-wrap:anywhere;color:var(--muted)}footer{font-size:12px;color:var(--muted);line-height:1.55}.actions{margin-top:9px}.statusline{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}@media(min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:20px}}@media(max-width:360px){.metric strong{font-size:19px}.row.actions>*{flex-basis:100%}}
-.ocr-section{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.ocr-section video,.ocr-section canvas{max-width:100%;width:100%;display:block;border-radius:10px;background:#080f19}.ocr-section [hidden]{display:none}.ocr-section .crop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ocr-section .ocr-check{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:13px;line-height:1.5}.ocr-check input{width:20px;flex:none;margin:2px 0}.ocr-section .row>*{min-width:100px}.ocr-section .notice{overflow-wrap:anywhere}</style>
+.ocr-section{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.ocr-section video,.ocr-section canvas{max-width:100%;width:100%;display:block;border-radius:10px;background:#080f19}.ocr-section [hidden]{display:none}.ocr-section .crop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ocr-section .ocr-check{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:13px;line-height:1.5}.ocr-check input{width:20px;flex:none;margin:2px 0}.ocr-section .row>*{min-width:100px}.ocr-section .notice{overflow-wrap:anywhere}.live-rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.live-rounds span{padding:9px 3px;text-align:center;background:var(--panel2);border-radius:9px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}.live-intro{border-color:#347f6b}.live-intro a,#liveControls a{color:var(--blue)}[hidden]{display:none!important}</style>
 </head>
 <body>
 <main>
 <div class="top"><span class="brand">BET ANALYZER / LAB</span><span class="tag" id="net">Verificando rede</span></div>
-<h1>Inteligência estatística 2.1</h1>
+<h1>Inteligência estatística 3.0</h1>
 <p>Laboratório de resultados históricos e testes de aleatoriedade. Nenhum indicador é um sinal de entrada ou uma previsão da próxima rodada.</p>
+<section class="card live-intro"><div class="top"><h2>BET ANALYZER LIVE</h2><span class="tag">Integrado · laboratório</span></div><p>Leitura automática de uma tabela de demonstração, no mesmo painel. Não necessita da extensão para este teste local. Não captura outras abas ou sites.</p><button id="openLive">Abrir modo LIVE</button><p class="small"><a href="./teste-live.html" target="_blank" rel="noopener">Teste independente da extensão Userscripts no Safari</a></p></section>
 <section class="card">
 <div class="top"><h2>Conjunto de dados</h2><span class="tag" id="modeTag">Histórico</span></div>
-<div class="row"><div><label for="mode">Origem</label><select id="mode"><option value="history">Histórico local</option><option value="demo">Simulação fictícia</option><option value="feed">Fonte autorizada</option><option value="ocr">Captura visual (OCR)</option></select></div><div><label for="threshold">Limiar para análise</label><select id="threshold"><option value="1.5">1,50x</option><option value="2" selected>2,00x</option><option value="3">3,00x</option><option value="5">5,00x</option><option value="10">10,00x</option></select></div></div>
+<div class="row"><div><label for="mode">Origem</label><select id="mode"><option value="history">Histórico local</option><option value="live">LIVE — demonstração</option><option value="demo">Simulação fictícia</option><option value="feed">Fonte autorizada</option><option value="ocr">Captura visual (OCR)</option></select></div><div><label for="threshold">Limiar para análise</label><select id="threshold"><option value="1.5">1,50x</option><option value="2" selected>2,00x</option><option value="3">3,00x</option><option value="5">5,00x</option><option value="10">10,00x</option></select></div></div>
 <div id="historyControls">
 <h3>Registrar dados</h3><label for="entry">Multiplicadores em ordem cronológica, separados por espaço, ponto e vírgula ou nova linha.</label>
 <textarea id="entry" placeholder="1,20; 2,50; 1,10; 3,80"></textarea>
@@ -28,6 +29,15 @@ main{max-width:900px;margin:auto;padding:22px 15px 48px}.top,.row{display:flex;a
 <input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden>
 </div>
 <div id="demoControls" hidden><p>Dados independentes gerados por simulação, sem qualquer ligação com uma casa de apostas.</p><div class="row"><div><label for="demoSize">Quantidade</label><select id="demoSize"><option>100</option><option selected>1000</option><option>10000</option></select></div><div><label>&nbsp;</label><button id="sample">Gerar nova amostra</button></div></div></div>
+<div id="liveControls" hidden>
+<h3>Leitura automática · resultados fictícios</h3>
+<p class="small">O leitor observa a tabela abaixo e atualiza o panorama principal a cada novo resultado concluído. IDs únicos evitam duplicação; resultados da demonstração não entram no histórico manual.</p>
+<div id="live-rounds" class="live-rounds" aria-label="Tabela fictícia de resultados concluídos"></div>
+<div class="row actions"><button id="live-one">Adicionar resultado fictício</button><button id="live-start">Iniciar atualização a cada 3s</button></div>
+<div class="row actions"><button id="live-stop" class="secondary" disabled>Parar atualizações</button><button id="live-reset" class="secondary">Nova sessão fictícia</button></div>
+<div id="live-status" class="notice" role="status" aria-live="polite">Aguardando início.</div>
+<p class="small">Sessão temporária, exportável em CSV. A atualização para ao sair da página ou trocar a origem dos dados. Nenhum resultado real, recomendação ou previsão.</p>
+</div>
 <div id="feedControls" hidden>
 <p>Conecte somente uma fonte HTTPS autorizada que disponibilize resultados concluídos em ordem cronológica. Não há provedores pré-configurados. É necessário que a fonte permita acesso pelo navegador (CORS).</p>
 <label for="endpoint">URL pública da fonte JSON (sem senha, token ou chave)</label><input id="endpoint" type="url" placeholder="https://...">
@@ -79,7 +89,7 @@ main{max-width:900px;margin:auto;padding:22px 15px 48px}.top,.row{display:flex;a
 <label for="expectedHash">Hash esperado (64 caracteres hexadecimais)</label><input id="expectedHash" autocomplete="off" spellcheck="false">
 <button id="verify" class="secondary" style="margin-top:9px">Comparar hash</button><div id="hashResult" class="notice" role="status">Aguardando dados.</div>
 </section>
-<footer>Versão 2.1 • Estudo estatístico, não oferece recomendações de aposta. A versão original do histórico é mantida para recuperação; dados locais podem ser apagados pelo navegador. A sincronização por fonte exige internet e só funciona enquanto o aplicativo está aberto.</footer>
+<footer>Versão 3.0 • Estudo estatístico, não oferece recomendações de aposta. A versão original do histórico é mantida para recuperação; dados locais podem ser apagados pelo navegador. A sincronização por fonte exige internet e só funciona enquanto o aplicativo está aberto.</footer>
 </main>
 <script>
 'use strict';
@@ -87,11 +97,11 @@ const KEY='bet-analyzer-results-v2',OLD='bet-analyzer-results-v1',MAX=100000;
 const $=id=>document.getElementById(id);const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=1;
 const pct=x=>(100*x).toFixed(1).replace('.',',')+'%';const fmt=x=>x.toFixed(2).replace('.',',')+'x';
 const num=x=>x.toLocaleString('pt-BR');const decimal=x=>x.toFixed(3).replace('.',',');
-let history=[],demo=[],feed=[],ocrHistory=[],ocrLast=[],timer=null,controller=null,connected=false,generation=0,labRevision=0,busy=false;
+let history=[],demo=[],live=[],feed=[],ocrHistory=[],ocrLast=[],timer=null,controller=null,connected=false,generation=0,labRevision=0,busy=false;
 function readHistory(){try{let raw=localStorage.getItem(KEY);if(raw===null){raw=localStorage.getItem(OLD);const initial=JSON.parse(raw||'[]');history=Array.isArray(initial)?initial.filter(valid).slice(-MAX):[];localStorage.setItem(KEY,JSON.stringify(history));}else{const initial=JSON.parse(raw);history=Array.isArray(initial)?initial.filter(valid).slice(-MAX):[];}}catch(e){msg('Não foi possível acessar o armazenamento local.');}}
 function msg(s){$('message').textContent=s;}
 function saveHistory(next){try{localStorage.setItem(KEY,JSON.stringify(next));history=next;return true;}catch(e){msg('Falha ao salvar. O histórico anterior foi preservado.');return false;}}
-function current(){return $('mode').value==='demo'?demo:$('mode').value==='feed'?feed:$('mode').value==='ocr'?ocrHistory:history;}
+function current(){return $('mode').value==='live'?live:$('mode').value==='demo'?demo:$('mode').value==='feed'?feed:$('mode').value==='ocr'?ocrHistory:history;}
 function parseText(s){const tokens=s.trim().split(/[\s;]+/).filter(Boolean);if(!tokens.length)throw Error('Insira resultados.');const values=tokens.map(t=>{if(!/^\d+(?:[.,]\d+)?x?$/i.test(t))throw Error('Valor inválido: '+t.slice(0,30));return Number(t.replace(/x$/i,'').replace(',','.'));});if(!values.every(valid))throw Error('Todos os valores devem ser maiores ou iguais a 1.');return values;}
 function wilson(k,n){if(!n)return null;const z=1.96,p=k/n,d=1+z*z/n,m=(p+z*z/(2*n))/d,h=z*Math.sqrt((p*(1-p)+z*z/(4*n))/n)/d;return [Math.max(0,m-h),Math.min(1,m+h)];}
 function proportion(a,t){return a.length?a.reduce((n,x)=>n+Number(x>=t),0)/a.length:null;}
@@ -99,7 +109,7 @@ function median(a){const s=[...a].sort((a,b)=>a-b),m=Math.floor(s.length/2);retu
 function runs(a){let r=a.length?1:0;for(let i=1;i<a.length;i++)if(a[i]!==a[i-1])r++;return r;}
 function corr(a){let sx=0,sy=0,sxx=0,syy=0,sxy=0,n=a.length-1;for(let i=0;i<n;i++){let x=a[i],y=a[i+1];sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;}const d=Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy));return d>0?(n*sxy-sx*sy)/d:null;}
 function labInput(){return current().slice(-5000).map(x=>Number(x>=Number($('threshold').value)));}
-function render(){const mode=$('mode').value,a=current(),n=a.length,t=Number($('threshold').value),p=proportion(a,t),ci=n?wilson(Math.round(p*n),n):null;$('historyControls').hidden=mode!=='history';$('demoControls').hidden=mode!=='demo';$('feedControls').hidden=mode!=='feed';$('ocrControls').hidden=mode!=='ocr';$('clear').disabled=mode!=='history';$('modeTag').textContent={history:'Histórico local',demo:'FICTÍCIO',feed:'Fonte autorizada',ocr:'OCR · histórico separado'}[mode];$('n').textContent=num(n);$('rate').textContent=n?pct(p):'—';$('ci').textContent=ci?pct(ci[0])+' – '+pct(ci[1]):'—';$('median').textContent=n?fmt(median(a)):'—';$('assessment').textContent=!n?'Ainda não há dados nesta origem.':n<100?'Amostra pequena. Estimativas têm incerteza e não antecipam a próxima rodada.':'Frequência histórica calculada. Não demonstra vantagem preditiva.';
+function render(){const mode=$('mode').value,a=current(),n=a.length,t=Number($('threshold').value),p=proportion(a,t),ci=n?wilson(Math.round(p*n),n):null;$('historyControls').hidden=mode!=='history';$('demoControls').hidden=mode!=='demo';$('liveControls').hidden=mode!=='live';$('feedControls').hidden=mode!=='feed';$('ocrControls').hidden=mode!=='ocr';$('clear').disabled=mode!=='history';$('modeTag').textContent={history:'Histórico local',demo:'FICTÍCIO',live:'LIVE · FICTÍCIO',feed:'Fonte autorizada',ocr:'OCR · histórico separado'}[mode];$('n').textContent=num(n);$('rate').textContent=n?pct(p):'—';$('ci').textContent=ci?pct(ci[0])+' – '+pct(ci[1]):'—';$('median').textContent=n?fmt(median(a)):'—';$('assessment').textContent=!n?'Ainda não há dados nesta origem.':n<100?'Amostra pequena. Estimativas têm incerteza e não antecipam a próxima rodada.':'Frequência histórica calculada. Não demonstra vantagem preditiva.';
 const bins=[[1,1.5,'1,00–1,49x'],[1.5,2,'1,50–1,99x'],[2,3,'2,00–2,99x'],[3,5,'3,00–4,99x'],[5,10,'5,00–9,99x'],[10,Infinity,'10x ou mais']];$('dist').replaceChildren();for(const [lo,hi,label] of bins){const r=n?a.filter(v=>v>=lo&&v<hi).length/n:0;const row=document.createElement('div');row.className='dist';const s=document.createElement('span');s.textContent=label;const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=(r*100)+'%';bar.append(fill);const strong=document.createElement('strong');strong.textContent=n?pct(r):'—';row.append(s,bar,strong);$('dist').append(row);}
 const mid=Math.floor(n/2),p1=proportion(a.slice(0,mid),t),p2=proportion(a.slice(mid),t);$('first').textContent=p1===null?'—':pct(p1)+' (n='+mid+')';$('second').textContent=p2===null?'—':pct(p2)+' (n='+(n-mid)+')';$('delta').textContent=p1===null||p2===null?'—':((p2-p1)*100).toFixed(1).replace('.',',')+' p.p.';
 const x=labInput(),k=x.reduce((s,v)=>s+v,0),r=corr(x);$('testN').textContent=num(x.length);$('corr').textContent=r===null?'—':decimal(r);$('runs').textContent=x.length?num(runs(x)):'—';$('expectedRuns').textContent=x.length?decimal(1+2*k*(x.length-k)/x.length):'—';$('pvalue').textContent='—';labRevision++;$('test').disabled=busy||x.length<100||k<10||x.length-k<10;$('labStatus').textContent=$('test').disabled&&!busy?'Para testar, são necessárias 100 rodadas e pelo menos 10 resultados em cada categoria.':'Teste ainda não executado para esta amostra.';}
@@ -110,7 +120,7 @@ $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{if(f.si
 $('sample').onclick=()=>{const n=Number($('demoSize').value),u=new Uint32Array(n);crypto.getRandomValues(u);demo=Array.from(u,v=>Math.min(1000000,Math.max(1,Math.floor(100/((v+1)/4294967297))/100)));render();msg('Nova simulação fictícia de '+num(n)+' rodadas. Histórico local intacto.');};
 $('clear').onclick=()=>{if($('mode').value==='history'&&confirm('Limpar somente o histórico 2.0 deste navegador? Exporte antes se desejar manter uma cópia.')){if(saveHistory([])){render();msg('Histórico 2.0 limpo.');}}};
 $('export').onclick=()=>{const a=current();if(!a.length){msg('Não há resultados nesta origem.');return;}const text='rodada,multiplicador\n'+a.map((v,i)=>(i+1)+','+v).join('\n')+'\n';const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));link.download='bet-analyzer-'+$('mode').value+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);msg('CSV preparado para download.');};
-$('mode').onchange=()=>{if($('mode').value!=='feed')stopFeed();if($('mode').value!=='ocr')window.stopOcr?.();msg('');render();};$('threshold').onchange=render;
+$('mode').onchange=()=>{if($('mode').value!=='live')window.stopLive?.();if($('mode').value!=='feed')stopFeed();if($('mode').value!=='ocr')window.stopOcr?.();msg('');render();};$('threshold').onchange=render;
 function stopFeed(){connected=false;generation++;clearTimeout(timer);if(controller)controller.abort();$('connect').disabled=false;$('disconnect').disabled=true;$('feedStatus').textContent='Desconectado. A janela exibida, se houver, não está atualizando.';}
 async function poll(url,g){if(!connected||g!==generation)return;if(document.hidden){timer=setTimeout(()=>poll(url,g),5000);return;}controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);try{const resp=await fetch(url,{signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});if(!resp.ok)throw Error('HTTP '+resp.status);const body=await resp.json();if(!Array.isArray(body.rounds)||body.rounds.length>MAX)throw Error('Formato rounds inválido ou limite excedido.');const ids=new Set();for(const r of body.rounds){if(!r||typeof r.id!=='string'||!r.id||ids.has(r.id)||!valid(r.multiplier))throw Error('Rodada inválida ou ID repetido.');ids.add(r.id);}if(!connected||g!==generation)return;feed=body.rounds.map(r=>r.multiplier);render();$('feedStatus').textContent='Fonte consultada às '+new Date().toLocaleTimeString('pt-BR')+'. '+num(feed.length)+' resultados concluídos recebidos. Atualização a cada 15 segundos; latência da fonte desconhecida.';}catch(e){if(connected&&g===generation)$('feedStatus').textContent='Sem atualização: '+e.message+'. Dados anteriores, se houver, estão desatualizados.';}finally{clearTimeout(timeout);if(connected&&g===generation)timer=setTimeout(()=>poll(url,g),15000);}}
 $('connect').onclick=()=>{try{const u=new URL($('endpoint').value.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Use HTTPS sem credenciais, parâmetros ou fragmento.');stopFeed();feed=[];render();connected=true;generation++;$('connect').disabled=true;$('disconnect').disabled=false;$('feedStatus').textContent='Consultando fonte autorizada…';poll(u.href,generation);}catch(e){$('feedStatus').textContent=e.message||'URL inválida.';}};
@@ -167,6 +177,47 @@ $('order').onchange=()=>{haltAuto();$('autosave').checked=false;status('integrat
 $('autosave').onchange=()=>{lastReadKey='';sameReads=0;if($('autosave').checked)status('integrationStatus','Modo automático experimental ativado; exige captura ao vivo e leitura periódica.');};
 loadOcr();
 
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+const list=$('live-rounds'),seen=new Set(),initial=[1.20,2.50,1.10,3.80,1.45,2.15];
+const pool=[1.04,1.08,1.25,1.32,1.52,1.81,2.15,2.36,2.70,3.48,4.50,5.01];
+let id=0,timer=null,observer=null;
+function status(text){$('live-status').textContent=text;}
+function scan(){
+ if($('mode').value!=='live'||document.hidden)return;
+ let added=0;
+ for(const el of Array.from(list.children).reverse()){
+  const key=el.dataset.roundId,m=el.textContent.trim().match(/^([0-9]{1,7}[.,][0-9]{2})[xX×]$/);
+  if(!/^demo-\d+$/.test(key||'')||seen.has(key)||!m)continue;
+  const v=Number(m[1].replace(',','.'));if(!valid(v))continue;
+  if(live.length>=10000)break;
+  seen.add(key);live.push(v);added++;
+ }
+ if(added)render();
+ status('Leitura '+(timer===null?'em espera':'automática ativa')+' · '+num(live.length)+' rodadas fictícias lidas'+(live.length?' · Último: '+fmt(live[live.length-1]):'')+'.');
+}
+function add(v){
+ if(id>=10000){stop();status('Limite de 10 mil resultados atingido. Exporte ou inicie outra sessão.');return;}
+ const el=document.createElement('span');el.dataset.roundId='demo-'+(++id);el.textContent=fmt(v??pool[Math.floor(Math.random()*pool.length)]);list.prepend(el);
+ while(list.children.length>12)list.lastElementChild.remove();
+ scan();
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('live-start').disabled=false;$('live-stop').disabled=true;if($('mode').value==='live'){if(document.hidden)status('Atualização pausada: página em segundo plano.');else scan();}}
+window.stopLive=stop;
+function reset(){stop();id=0;seen.clear();live=[];list.replaceChildren();for(const v of initial)add(v);if($('mode').value==='live')render();}
+function open(){if($('mode').value!=='live'){$('mode').value='live';$('mode').onchange();}if(!id)reset();scan();$('liveControls').scrollIntoView?.({block:'start'});}
+$('openLive').onclick=open;
+$('mode').addEventListener('change',()=>{if($('mode').value==='live'){if(!id)reset();scan();}});
+$('live-one').onclick=()=>add();
+$('live-start').onclick=()=>{if(timer!==null||id>=10000||document.hidden)return;timer=setInterval(()=>add(),3000);$('live-start').disabled=true;$('live-stop').disabled=false;scan();};
+$('live-stop').onclick=stop;
+$('live-reset').onclick=()=>{if(confirm('Iniciar outra sessão fictícia? Exporte a sessão atual se desejar guardá-la.'))reset();};
+observer=new MutationObserver(scan);observer.observe(list,{childList:true,subtree:true,characterData:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else scan();});
+window.addEventListener('pagehide',stop);
 })();
 </script>
 </body></html>

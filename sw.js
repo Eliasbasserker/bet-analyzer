@@ -1,4 +1,4 @@
-const CACHE='bet-analyzer-v21-integrated-20261209';
+const CACHE='bet-analyzer-v30-integrated-20261209';
 const ROOT=new URL('./',self.registration.scope).href;
 const INDEX=new URL('./index.html',ROOT).href;
 const CAPTURE=new URL('./captura.html',ROOT).href;
