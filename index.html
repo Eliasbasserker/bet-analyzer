@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>BET ANALYZER 3.0</title>
+<title>BET ANALYZER 3.1</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#2a3a52;--txt:#eef4ff;--muted:#aebed2;--teal:#54d6a0;--blue:#83b7ff;--warn:#ffd166}*{box-sizing:border-box}
 body{margin:0;background:linear-gradient(145deg,#142239,#080e18 55%);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
@@ -16,9 +16,18 @@ main{max-width:900px;margin:auto;padding:22px 15px 48px}.top,.row{display:flex;a
 <body>
 <main>
 <div class="top"><span class="brand">BET ANALYZER / LAB</span><span class="tag" id="net">Verificando rede</span></div>
-<h1>Inteligência estatística 3.0</h1>
+<h1>Inteligência estatística 3.1</h1>
 <p>Laboratório de resultados históricos e testes de aleatoriedade. Nenhum indicador é um sinal de entrada ou uma previsão da próxima rodada.</p>
-<section class="card live-intro"><div class="top"><h2>BET ANALYZER LIVE</h2><span class="tag">Integrado · laboratório</span></div><p>Leitura automática de uma tabela de demonstração, no mesmo painel. Não necessita da extensão para este teste local. Não captura outras abas ou sites.</p><button id="openLive">Abrir modo LIVE</button><p class="small"><a href="./teste-live.html" target="_blank" rel="noopener">Teste independente da extensão Userscripts no Safari</a></p></section>
+<section class="card live-intro"><div class="top"><h2>BET ANALYZER LIVE</h2><span class="tag">Integrado · laboratório</span></div><p>Leitura automática de uma tabela de demonstração, no mesmo painel. Não necessita da extensão para este teste local. Não captura outras abas ou sites.</p><div id="live-top-status" class="notice" role="status" aria-live="polite">Inicializando leitor de demonstração…</div><div class="grid" style="margin:10px 0"><div class="metric"><span>Rodadas fictícias lidas</span><strong id="live-top-count">0</strong></div><div class="metric"><span>Último resultado lido</span><strong id="live-top-last">—</strong></div></div><button id="openLive" type="button" disabled>Iniciar LIVE — demonstração</button><div id="liveControls" hidden>
+<h3>Leitura automática · resultados fictícios</h3>
+<p class="small">O leitor observa a tabela abaixo e atualiza o panorama principal a cada novo resultado concluído. IDs únicos evitam duplicação; resultados da demonstração não entram no histórico manual.</p>
+<div id="live-rounds" class="live-rounds" aria-label="Tabela fictícia de resultados concluídos"></div>
+<div class="row actions"><button id="live-one">Adicionar resultado fictício</button><button id="live-start">Iniciar atualização a cada 3s</button></div>
+<div class="row actions"><button id="live-stop" class="secondary" disabled>Parar atualizações</button><button id="live-reset" class="secondary">Nova sessão fictícia</button></div>
+<div id="live-status" class="notice" role="status" aria-live="polite">Aguardando início.</div>
+<p class="small">Sessão temporária, exportável em CSV. A atualização para ao sair da página ou trocar a origem dos dados. Nenhum resultado real, recomendação ou previsão.</p>
+</div>
+<p class="small"><a href="./teste-live.html" target="_blank" rel="noopener">Teste independente da extensão Userscripts no Safari</a></p></section>
 <section class="card">
 <div class="top"><h2>Conjunto de dados</h2><span class="tag" id="modeTag">Histórico</span></div>
 <div class="row"><div><label for="mode">Origem</label><select id="mode"><option value="history">Histórico local</option><option value="live">LIVE — demonstração</option><option value="demo">Simulação fictícia</option><option value="feed">Fonte autorizada</option><option value="ocr">Captura visual (OCR)</option></select></div><div><label for="threshold">Limiar para análise</label><select id="threshold"><option value="1.5">1,50x</option><option value="2" selected>2,00x</option><option value="3">3,00x</option><option value="5">5,00x</option><option value="10">10,00x</option></select></div></div>
@@ -29,15 +38,6 @@ main{max-width:900px;margin:auto;padding:22px 15px 48px}.top,.row{display:flex;a
 <input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden>
 </div>
 <div id="demoControls" hidden><p>Dados independentes gerados por simulação, sem qualquer ligação com uma casa de apostas.</p><div class="row"><div><label for="demoSize">Quantidade</label><select id="demoSize"><option>100</option><option selected>1000</option><option>10000</option></select></div><div><label>&nbsp;</label><button id="sample">Gerar nova amostra</button></div></div></div>
-<div id="liveControls" hidden>
-<h3>Leitura automática · resultados fictícios</h3>
-<p class="small">O leitor observa a tabela abaixo e atualiza o panorama principal a cada novo resultado concluído. IDs únicos evitam duplicação; resultados da demonstração não entram no histórico manual.</p>
-<div id="live-rounds" class="live-rounds" aria-label="Tabela fictícia de resultados concluídos"></div>
-<div class="row actions"><button id="live-one">Adicionar resultado fictício</button><button id="live-start">Iniciar atualização a cada 3s</button></div>
-<div class="row actions"><button id="live-stop" class="secondary" disabled>Parar atualizações</button><button id="live-reset" class="secondary">Nova sessão fictícia</button></div>
-<div id="live-status" class="notice" role="status" aria-live="polite">Aguardando início.</div>
-<p class="small">Sessão temporária, exportável em CSV. A atualização para ao sair da página ou trocar a origem dos dados. Nenhum resultado real, recomendação ou previsão.</p>
-</div>
 <div id="feedControls" hidden>
 <p>Conecte somente uma fonte HTTPS autorizada que disponibilize resultados concluídos em ordem cronológica. Não há provedores pré-configurados. É necessário que a fonte permita acesso pelo navegador (CORS).</p>
 <label for="endpoint">URL pública da fonte JSON (sem senha, token ou chave)</label><input id="endpoint" type="url" placeholder="https://...">
@@ -89,7 +89,7 @@ main{max-width:900px;margin:auto;padding:22px 15px 48px}.top,.row{display:flex;a
 <label for="expectedHash">Hash esperado (64 caracteres hexadecimais)</label><input id="expectedHash" autocomplete="off" spellcheck="false">
 <button id="verify" class="secondary" style="margin-top:9px">Comparar hash</button><div id="hashResult" class="notice" role="status">Aguardando dados.</div>
 </section>
-<footer>Versão 3.0 • Estudo estatístico, não oferece recomendações de aposta. A versão original do histórico é mantida para recuperação; dados locais podem ser apagados pelo navegador. A sincronização por fonte exige internet e só funciona enquanto o aplicativo está aberto.</footer>
+<footer>Versão 3.1 • Estudo estatístico, não oferece recomendações de aposta. A versão original do histórico é mantida para recuperação; dados locais podem ser apagados pelo navegador. A sincronização por fonte exige internet e só funciona enquanto o aplicativo está aberto.</footer>
 </main>
 <script>
 'use strict';
@@ -185,7 +185,14 @@ loadOcr();
 const list=$('live-rounds'),seen=new Set(),initial=[1.20,2.50,1.10,3.80,1.45,2.15];
 const pool=[1.04,1.08,1.25,1.32,1.52,1.81,2.15,2.36,2.70,3.48,4.50,5.01];
 let id=0,timer=null,observer=null;
-function status(text){$('live-status').textContent=text;}
+function status(text){
+ $('live-status').textContent=text;
+ $('live-top-status').textContent=text;
+ $('live-top-count').textContent=num(live.length);
+ $('live-top-last').textContent=live.length?fmt(live[live.length-1]):'—';
+ $('live-top-status').style.borderColor=timer===null?'var(--line)':'var(--teal)';
+ $('openLive').textContent=timer===null?'Iniciar LIVE — demonstração':'Pausar LIVE — demonstração';
+}
 function scan(){
  if($('mode').value!=='live'||document.hidden)return;
  let added=0;
@@ -205,19 +212,31 @@ function add(v){
  while(list.children.length>12)list.lastElementChild.remove();
  scan();
 }
-function stop(){if(timer!==null)clearInterval(timer);timer=null;$('live-start').disabled=false;$('live-stop').disabled=true;if($('mode').value==='live'){if(document.hidden)status('Atualização pausada: página em segundo plano.');else scan();}}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('live-start').disabled=false;$('live-stop').disabled=true;if(document.hidden)status('Atualização pausada: página em segundo plano.');else if($('mode').value==='live')scan();else status('Leitura pausada · selecione LIVE para continuar.');}
 window.stopLive=stop;
 function reset(){stop();id=0;seen.clear();live=[];list.replaceChildren();for(const v of initial)add(v);if($('mode').value==='live')render();}
-function open(){if($('mode').value!=='live'){$('mode').value='live';$('mode').onchange();}if(!id)reset();scan();$('liveControls').scrollIntoView?.({block:'start'});}
+function start(){
+ if(timer!==null||id>=10000||document.hidden)return;
+ timer=setInterval(()=>add(),3000);$('live-start').disabled=true;$('live-stop').disabled=false;scan();
+}
+function open(){
+ try{
+  if(timer!==null){stop();return;}
+  if($('mode').value!=='live'){$('mode').value='live';$('mode').dispatchEvent(new Event('change'));}
+  if(!id)reset();
+  start();
+ }catch(e){stop();status('Não foi possível iniciar o teste: '+(e.message||'erro desconhecido'));}
+}
 $('openLive').onclick=open;
 $('mode').addEventListener('change',()=>{if($('mode').value==='live'){if(!id)reset();scan();}});
 $('live-one').onclick=()=>add();
-$('live-start').onclick=()=>{if(timer!==null||id>=10000||document.hidden)return;timer=setInterval(()=>add(),3000);$('live-start').disabled=true;$('live-stop').disabled=false;scan();};
+$('live-start').onclick=start;
 $('live-stop').onclick=stop;
 $('live-reset').onclick=()=>{if(confirm('Iniciar outra sessão fictícia? Exporte a sessão atual se desejar guardá-la.'))reset();};
 observer=new MutationObserver(scan);observer.observe(list,{childList:true,subtree:true,characterData:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else scan();});
 window.addEventListener('pagehide',stop);
+$('openLive').disabled=false;status('PRONTO · toque em Iniciar LIVE para testar resultados fictícios.');
 })();
 </script>
 </body></html>
